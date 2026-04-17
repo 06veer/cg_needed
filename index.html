@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern To-Do App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>My Tasks</h1>
+          <p>Plan your day with a clean and modern to-do list.</p>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+          🌙
+        </button>
+      </header>
+
+      <section class="new-task-card" aria-label="Create new task">
+        <form id="todoForm" class="new-task-form">
+          <input
+            id="todoInput"
+            class="task-input"
+            type="text"
+            placeholder="What do you need to do today?"
+            autocomplete="off"
+            maxlength="120"
+            required
+          />
+          <button class="add-btn" type="submit">Add Task</button>
+        </form>
+      </section>
+
+      <section class="toolbar">
+        <div class="filters" role="tablist" aria-label="Task filters">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+          <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+        </div>
+        <button id="clearCompleted" class="clear-btn" type="button">Clear completed</button>
+      </section>
+
+      <section class="list-card" aria-live="polite">
+        <ul id="todoList" class="todo-list"></ul>
+        <p id="emptyState" class="empty-state">No tasks yet. Add one to get started.</p>
+      </section>
+
+      <footer class="app-footer">
+        <span id="itemsLeft">0 items left</span>
+      </footer>
+    </main>
+
+    <template id="todoItemTemplate">
+      <li class="todo-item">
+        <label class="check-wrap">
+          <input type="checkbox" class="todo-check" />
+          <span class="check-mark"></span>
+        </label>
+        <span class="todo-text"></span>
+        <button class="delete-btn" type="button" aria-label="Delete task">✕</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
